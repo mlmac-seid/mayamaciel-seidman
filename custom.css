@@ -54,12 +54,32 @@ header .nav-menu .menu-item.current-menu-ancestor > a {
     background-color: transparent !important;
 }
 
-/* Photos from the Field: line up the tops of photos in a row,
-   even when a caption wraps onto two lines */
-.photo-row .wp-caption {
-    vertical-align: top;
+/* Photos from the Field: each .photo-row stretches across the full page
+   width, and every photo in a row is the same height. Each photo's --ar
+   (width / height) sets its share of the row. */
+.photo-row {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin: 2rem 0;
 }
-/* The theme removes the top margin from a row's first photo; put it back */
-.photo-row > .wp-caption:first-child {
-    margin-top: 2rem;
+.photo-row > .wp-caption {
+    flex: var(--ar) 1 0;
+    min-width: 0;
+    margin: 0;
+}
+.photo-row > .wp-caption img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+/* On phones, stack the photos full width */
+@media (max-width: 599px) {
+    .photo-row {
+        display: block;
+    }
+    .photo-row > .wp-caption {
+        display: block;
+        margin-bottom: 1.5rem;
+    }
 }
